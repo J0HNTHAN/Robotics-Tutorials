@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     Robotics Tutorials — BATU IT Department 4th Year
+     Developer: J0HNTHAN (https://github.com/J0HNTHAN)
+     Theme: light-academic + dark mode toggle
+     Generated: 2026
+     ============================================================ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotics Tutorials — BATU IT 4th Year</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== LIGHT THEME (default) ===== */
+:root {
+  --bg:            #f5f4f0;
+  --surface:       #ffffff;
+  --surface2:      #f0efe9;
+  --border:        #e0ddd5;
+  --text:          #1a1916;
+  --text2:         #5a5750;
+  --text3:         #9a9790;
+  --accent:        #2563eb;
+  --accent-bg:     #eff6ff;
+  --correct:       #166534;
+  --correct-bg:    #dcfce7;
+  --correct-border:#86efac;
+  --wrong:         #991b1b;
+  --wrong-bg:      #fee2e2;
+  --wrong-border:  #fca5a5;
+  --tag:           #374151;
+  --tag-bg:        #f3f4f6;
+  --code-bg:       #1e1e2e;
+  --code-text:     #cdd6f4;
+  --radius:        10px;
+  --radius-lg:     14px;
+  --shadow:        0 2px 12px rgba(0,0,0,0.06);
+}
+
+/* ===== DARK THEME ===== */
+[data-theme="dark"] {
+  --bg:            #0f1117;
+  --surface:       #1a1d27;
+  --surface2:      #222535;
+  --border:        #2e3347;
+  --text:          #e8eaf0;
+  --text2:         #9ba3b8;
+  --text3:         #5c6480;
+  --accent:        #4f8ef7;
+  --accent-bg:     #1a2540;
+  --correct:       #4ade80;
+  --correct-bg:    #0d2e1a;
+  --correct-border:#166534;
+  --wrong:         #f87171;
+  --wrong-bg:      #2e0d0d;
+  --wrong-border:  #991b1b;
+  --tag:           #c5cde0;
+  --tag-bg:        #222535;
+  --code-bg:       #0d0f18;
+  --code-text:     #cdd6f4;
+  --shadow:        0 2px 16px rgba(0,0,0,0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: background 0.25s, color 0.25s;
+}
+
+/* ===== STICKY HEADER ===== */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+  transition: background 0.25s, border-color 0.25s;
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+.logo { font-size: 17px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
+.logo span { color: var(--accent); }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.header-stats {
+  font-size: 13px; color: var(--text2);
+  background: var(--surface2);
+  padding: 4px 12px; border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.header-stats strong { color: var(--accent); font-weight: 600; }
+
+/* ===== DAY / NIGHT PILL TOGGLE ===== */
+.theme-toggle {
+  display: flex; align-items: center; gap: 0;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 25px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.theme-btn {
+  padding: 0.4rem 0.85rem;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; border: none;
+  background: transparent; color: var(--text2);
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  display: flex; align-items: center; gap: 5px;
+  line-height: 1;
+}
+.theme-btn.active {
+  background: var(--accent); color: #fff;
+}
+.theme-btn:first-child { border-radius: 25px 0 0 25px; }
+.theme-btn:last-child  { border-radius: 0 25px 25px 0; }
+@media (max-width: 768px) {
+  .theme-btn .btn-label { display: none; }
+}
+
+/* ===== LAYOUT ===== */
+.layout { display: flex; min-height: calc(100vh - 60px); }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 240px; flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  position: sticky; top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  transition: background 0.25s, border-color 0.25s;
+}
+.sidebar-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--text3);
+  padding: 0 16px 10px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 16px; cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+  font-size: 13.5px; color: var(--text2);
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active {
+  border-left-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent); font-weight: 500;
+}
+.nav-num {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--surface2); font-size: 11px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); flex-shrink: 0;
+}
+.nav-item.active .nav-num { background: var(--accent); color: #fff; }
+
+/* ===== MAIN ===== */
+.main { flex: 1; padding: 32px 40px; max-width: 860px; }
+
+/* ===== PAGE VISIBILITY ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+  margin-bottom: 28px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.section-tag {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.7px; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-bg);
+  padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;
+}
+.section-title {
+  font-size: 24px; font-weight: 600; letter-spacing: -0.5px;
+  color: var(--text); margin-bottom: 6px;
+}
+.section-desc { font-size: 14px; color: var(--text2); }
+
+/* ===== SCORE BAR ===== */
+.score-bar {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 20px; margin-bottom: 24px;
+  transition: background 0.25s;
+}
+.score-label { font-size: 13px; color: var(--text2); }
+.score-track { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.score-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.4s ease; }
+.score-val { font-size: 14px; font-weight: 600; color: var(--text); min-width: 50px; text-align: right; }
+.reset-btn {
+  font-size: 12px; color: var(--text2); background: var(--surface2);
+  border: 1px solid var(--border); padding: 5px 12px; border-radius: 6px;
+  cursor: pointer; font-family: inherit; transition: all 0.15s;
+}
+.reset-btn:hover { background: var(--border); color: var(--text); }
+
+/* ===== TYPE TABS ===== */
+.type-tabs { display: flex; gap: 6px; margin-bottom: 24px; }
+.type-tab {
+  padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+  cursor: pointer; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text2); transition: all 0.15s;
+}
+.type-tab:hover { border-color: var(--accent); color: var(--accent); }
+.type-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ===== MCQ CARD ===== */
+.questions-list { display: flex; flex-direction: column; gap: 20px; }
+.q-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: box-shadow 0.2s, background 0.25s, border-color 0.25s;
+}
+.q-card:hover { box-shadow: var(--shadow); }
+.q-header { display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 14px; }
+.q-num {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--surface2); font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); flex-shrink: 0; margin-top: 1px;
+}
+.q-text { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.55; }
+.q-options {
+  padding: 0 20px 18px 20px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.q-opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--surface2);
+  cursor: pointer; transition: all 0.15s; font-size: 14px;
+}
+.q-opt:hover:not(.answered) { border-color: var(--accent); background: var(--accent-bg); }
+.opt-letter {
+  font-size: 12px; font-weight: 600; color: var(--text2);
+  width: 18px; flex-shrink: 0; padding-top: 1px;
+}
+.opt-text { flex: 1; line-height: 1.4; }
+.q-opt.answered { cursor: default; }
+.q-opt.correct  { border-color: var(--correct-border); background: var(--correct-bg); color: var(--correct); }
+.q-opt.wrong    { border-color: var(--wrong-border);   background: var(--wrong-bg);   color: var(--wrong); }
+.q-opt.show-correct { border-color: var(--correct-border); background: var(--correct-bg); color: var(--correct); }
+.q-feedback { padding: 0 20px 16px; font-size: 13px; font-weight: 500; display: none; }
+.q-feedback.show { display: block; }
+.q-feedback.fb-correct { color: var(--correct); }
+.q-feedback.fb-wrong   { color: var(--wrong); }
+
+/* ===== WRITTEN CARD ===== */
+.written-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: background 0.25s;
+}
+.written-header { display: flex; align-items: flex-start; gap: 12px; padding: 18px 20px 14px; }
+.written-body { padding: 0 20px 20px; }
+.reveal-btn {
+  font-size: 13px; font-weight: 500; color: var(--accent);
+  background: var(--accent-bg); border: 1px solid #bfdbfe;
+  padding: 7px 16px; border-radius: 6px; cursor: pointer;
+  font-family: inherit; transition: all 0.15s;
+}
+[data-theme="dark"] .reveal-btn { border-color: #2563eb55; }
+.reveal-btn:hover { background: var(--surface2); }
+.written-reveal {
+  display: none; margin-top: 12px; background: var(--surface2);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
+}
+.written-reveal.show { display: block; }
+.answer-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  text-transform: uppercase; color: var(--text3); margin-bottom: 8px;
+}
+.answer-content {
+  font-size: 14px; color: var(--text); line-height: 1.65;
+  white-space: pre-wrap; font-family: 'DM Mono', monospace;
+}
+
+/* ===== CODE BLOCK ===== */
+.code-block {
+  background: var(--code-bg); color: var(--code-text);
+  border-radius: var(--radius); padding: 16px 18px;
+  font-family: 'DM Mono', monospace; font-size: 13px;
+  line-height: 1.7; direction: ltr; text-align: left;
+  overflow-x: auto; margin: 12px 0;
+  border: 1px solid #2a2a3a;
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+  background: var(--accent-bg); border: 1px solid #bfdbfe;
+  border-radius: var(--radius); padding: 16px 18px;
+  margin: 16px 0; font-size: 14px; color: var(--text);
+}
+[data-theme="dark"] .info-box { border-color: #2563eb44; }
+.info-box strong { color: var(--accent); }
+
+/* ===== MATRIX / FORMULA ===== */
+.formula-box {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 18px;
+  margin: 12px 0; text-align: center;
+  font-family: 'DM Mono', monospace; font-size: 14px;
+  color: var(--text); overflow-x: auto;
+}
+
+/* ===== OVERVIEW CARD ===== */
+.overview-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; margin-top: 24px;
+}
+.ov-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px;
+  cursor: pointer; transition: all 0.2s;
+}
+.ov-card:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+.ov-num {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--accent-bg); color: var(--accent);
+  font-size: 14px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+}
+.ov-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.ov-sub   { font-size: 12px; color: var(--text3); }
+.ov-badge {
+  display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600;
+  background: var(--tag-bg); color: var(--tag); padding: 2px 8px;
+  border-radius: 12px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 48px; padding: 24px 0;
+  border-top: 1px solid var(--border);
+  text-align: center; font-size: 13px; color: var(--text3);
+}
+.footer a {
+  color: var(--accent); text-decoration: none; font-weight: 500;
+}
+.footer a:hover { text-decoration: underline; }
+
+/* ===== HIDDEN ===== */
+.hidden { display: none !important; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 20px 16px; }
+  .q-options { grid-template-columns: 1fr; }
+  .overview-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo">BATU <span>Robotics</span></div>
+  </div>
+  <div class="header-right">
+    <div class="header-stats">
+      Score: <strong id="global-score">0</strong> / <span id="global-total">0</span>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Theme toggle">
+      <button class="theme-btn active" id="btn-day"   onclick="setTheme('light')" title="Day mode">☀️ <span class="btn-label">Day</span></button>
+      <button class="theme-btn"        id="btn-night" onclick="setTheme('dark')"  title="Night mode">🌙 <span class="btn-label">Night</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== LAYOUT ===== -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-title">Tutorials</div>
+    <div class="nav-item active" onclick="showPage('overview')">
+      <div class="nav-num">★</div> Overview
+    </div>
+    <div class="nav-item" onclick="showPage('t1')">
+      <div class="nav-num">1</div> 2D Geometry
+    </div>
+    <div class="nav-item" onclick="showPage('t2')">
+      <div class="nav-num">2</div> 3D Geometry
+    </div>
+    <div class="nav-item" onclick="showPage('t3')">
+      <div class="nav-num">3</div> Time &amp; Motion
+    </div>
+    <div class="nav-item" onclick="showPage('t4')">
+      <div class="nav-num">4</div> Forward Kinematics
+    </div>
+    <div class="nav-item" onclick="showPage('t5')">
+      <div class="nav-num">5</div> Inverse Kinematics
+    </div>
+    <div class="nav-item" onclick="showPage('t6a')">
+      <div class="nav-num">6A</div> Differential Kin.
+    </div>
+    <div class="nav-item" onclick="showPage('t6b')">
+      <div class="nav-num">6B</div> Motion Control
+    </div>
+    <div class="nav-item" onclick="showPage('t8')">
+      <div class="nav-num">8</div> Mobile Robots
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- =========================================================
+         OVERVIEW PAGE
+    ========================================================= -->
+    <div class="page active" id="page-overview">
+      <div class="section-header">
+        <div class="section-tag">Course</div>
+        <div class="section-title">Robotics — 4th Year IT</div>
+        <div class="section-desc">Borg Al Arab Technological University · Faculty of Industrial &amp; Energy Technology · Dr. Osama Elnahas · 2nd Term 2025/2026</div>
+      </div>
+      <div class="overview-grid">
+        <div class="ov-card" onclick="showPage('t1')">
+          <div class="ov-num">1</div>
+          <div class="ov-title">2D Geometry &amp; MATLAB</div>
+          <div class="ov-sub">Pose, SE(2), Plotting</div>
+          <span class="ov-badge">Theory + Code</span>
+        </div>
+        <div class="ov-card" onclick="showPage('t2')">
+          <div class="ov-num">2</div>
+          <div class="ov-title">3D Frame Transformation</div>
+          <div class="ov-sub">Right-Hand Rule, Rotation Matrices</div>
+          <span class="ov-badge">Theory</span>
+        </div>
+        <div class="ov-card" onclick="showPage('t3')">
+          <div class="ov-num">3</div>
+          <div class="ov-title">Time, Motion &amp; Simulink</div>
+          <div class="ov-sub">INS, Sensors, Simulink basics</div>
+          <span class="ov-badge">10 MCQs + Problem</span>
+        </div>
+        <div class="ov-card" onclick="showPage('t4')">
+          <div class="ov-num">4</div>
+          <div class="ov-title">Forward Kinematics</div>
+          <div class="ov-sub">DH Parameters, 2R Robot</div>
+          <span class="ov-badge">13 MCQs + Examples</span>
+        </div>
+        <div class="ov-card" onclick="showPage('t5')">
+          <div class="ov-num">5</div>
+          <div class="ov-title">Inverse Kinematics</div>
+          <div class="ov-sub">Geometric Approach, 2R Robot</div>
+          <span class="ov-badge">5 MCQs + Examples</span>
+        </div>
+        <div class="ov-card" onclick="showPage('t6a')">
+          <div class="ov-num">6A</div>
+          <div class="ov-title">Differential Kinematics</div>
+          <div class="ov-sub">Jacobian, Singularity, 3R Robot</div>
+          <span class="ov-badge">30 MCQs + Problem</span>
+        </div>
+        <div class="ov-card" onclick="showPage('t6b')">
+          <div class="ov-num">6B</div>
+          <div class="ov-title">Motion Control</div>
+          <div class="ov-sub">PID, Mass-Spring-Damper, Encoders</div>
+          <span class="ov-badge">33 MCQs + Written</span>
+        </div>
+        <div class="ov-card" onclick="showPage('t8')">
+          <div class="ov-num">8</div>
+          <div class="ov-title">Modelling Mobile Robots</div>
+          <div class="ov-sub">Wheels, Holonomic, Locomotion</div>
+          <span class="ov-badge">26 MCQs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         T1 — 2D GEOMETRY & MATLAB
+    ========================================================= -->
+    <div class="page" id="page-t1">
+      <div class="section-header">
+        <div class="section-tag">Tutorial 1</div>
+        <div class="section-title">Representing Position &amp; Orientation (Pose) in 2D</div>
+        <div class="section-desc">2D Robotics Geometry, MATLAB basics, SE(2) frames</div>
+      </div>
+
+      <div class="info-box">
+        <strong>What is 2D Robotics Geometry?</strong><br>
+        The mathematical representation of robot motion in a 2D plane using X-axis (horizontal) and Y-axis (vertical). We determine: robot position (x, y), orientation angle θ, and how pose changes after movement or rotation — using coordinates, vectors, and transformation matrices.
+      </div>
+
+      <div class="info-box">
+        <strong>What is MATLAB?</strong><br>
+        MATLAB (MATrix LABoratory) is a programming environment for engineers and scientists. Unlike C++ or Java, it is designed specifically for math and engineering problems — especially useful in robotics.
+      </div>
+
+      <div class="questions-list">
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">①</div>
+            <div class="q-text">How to plot a single point in 2D using MATLAB?</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">MATLAB Code</div>
+              <div class="code-block">plot(2, 3, 'ro')
+grid on
+axis equal</div>
+              <div class="answer-content" style="margin-top:10px">• plot(2,3) → plots a point at coordinate (2,3)
+• 'ro' → r = red color, o = circle marker
+• grid on → displays grid lines
+• axis equal → ensures equal scaling on both axes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">②</div>
+            <div class="q-text">How to plot a line in MATLAB from point (1,2) to (4,5)?</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">MATLAB Code</div>
+              <div class="code-block">plot([1 4], [2 5], 'b-')
+grid on
+axis equal</div>
+              <div class="answer-content" style="margin-top:10px">• First array → X-coordinates: [1, 4]
+• Second array → Y-coordinates: [2, 5]
+• 'b-' → blue solid line</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">③</div>
+            <div class="q-text">How to create and plot a 2D coordinate frame using SE(2) in MATLAB?</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">MATLAB Code</div>
+              <div class="code-block">T1 = SE2(1, 2, 30*pi/180)
+trplot2(T1, 'frame', 'A', 'color', 'r')
+grid on
+hold on
+T2 = SE2(2, 1, 0)
+trplot2(T2, 'frame', 'B', 'color', 'g')</div>
+              <div class="answer-content" style="margin-top:10px">SE(2) = Special Euclidean group in 2D
+• A 2D frame consists of: origin point, X-axis, Y-axis
+• SE2(x, y, θ) creates a homogeneous transformation matrix
+• Result T1 = [cos30 -sin30 1; sin30 cos30 2; 0 0 1]
+             = [0.866 -0.5 1; 0.5 0.866 2; 0 0 1]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">④</div>
+            <div class="q-text">Problem: Point Transformation Using SE(2)<br><br>
+Frame {B} is rotated CCW by θ=30° and translated by t = [2, 1]ᵀ.<br>
+Point P in frame {B} is p^B = [1, 2]ᵀ<br><br>
+1) Construct the SE(2) matrix &nbsp; 2) Find P in frame {A} &nbsp; 3) Verify with MATLAB</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Solution</div>
+              <div class="answer-content">Step 1 — SE(2) Matrix:
+T = [ cos30  -sin30   2 ]   =  [ 0.866  -0.5   2 ]
+    [ sin30   cos30   1 ]      [ 0.5     0.866 1 ]
+    [   0       0     1 ]      [ 0       0     1 ]
+
+Step 2 — Transform Point:
+p^A = T · [1, 2, 1]ᵀ
+x = 0.866(1) + (-0.5)(2) + 2 = 0.866 - 1 + 2 = 1.866
+y = 0.5(1)   +  0.866(2) + 1 = 0.5 + 1.732 + 1 = 3.232
+∴ P in frame {A} ≈ (1.866, 3.232)</div>
+              <div class="code-block">% MATLAB Verification
+T = SE2(2, 1, 30*pi/180);
+pB = [1; 2; 1];
+pA = T.T * pB   % result: [1.866; 3.232; 1]</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        Tutorial 1 · BATU Robotics 2025/2026 · Developer: <a href="https://github.com/J0HNTHAN" target="_blank">J0HNTHAN</a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         T2 — 3D GEOMETRY
+    ========================================================= -->
+    <div class="page" id="page-t2">
+      <div class="section-header">
+        <div class="section-tag">Tutorial 2</div>
+        <div class="section-title">3D Geometry &amp; Frame Transformation</div>
+        <div class="section-desc">Right-Hand Rule, 3D Rotation Matrices, Homogeneous Transformations</div>
+      </div>
+
+      <div class="info-box">
+        <strong>Right-Hand Rule:</strong> Point your right hand's thumb along the positive rotation axis. Your curled fingers indicate the positive rotation direction.
+      </div>
+
+      <div class="info-box">
+        <strong>3D Rotation Matrices:</strong><br>
+        Rₓ(θ) = rotation around X-axis &nbsp;|&nbsp; R_y(θ) = rotation around Y-axis &nbsp;|&nbsp; R_z(θ) = rotation around Z-axis
+      </div>
+
+      <div class="questions-list">
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">①</div>
+            <div class="q-text">Write the 3D rotation matrices Rₓ(θ), R_y(θ), and R_z(θ).</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Rotation Matrices</div>
+              <div class="code-block">Rx(θ) = [ 1    0      0   ]
+        [ 0   cosθ  -sinθ ]
+        [ 0   sinθ   cosθ ]
+
+Ry(θ) = [  cosθ  0  sinθ ]
+        [   0    1   0   ]
+        [ -sinθ  0  cosθ ]
+
+Rz(θ) = [ cosθ  -sinθ  0 ]
+        [ sinθ   cosθ  0 ]
+        [  0      0    1 ]</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">②</div>
+            <div class="q-text">For the 3-frame diagram (frames 0, 1, 2): Frame 1 is at position [1,0,0]ᵀ rotated 90° about Z₀. Frame 2 is at position [1,0,0]ᵀ from Frame 1, rotated 90° about Y₁.<br><br>Find H₁⁰, H₂⁰, and H₂¹ (manual + MATLAB).</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Solution</div>
+              <div class="code-block">% H1_0 : Frame 1 relative to Frame 0
+% Rotation: 90° about Z → Rz(90)
+% Translation: [1, 0, 0]
+H1_0 = [ 0  -1  0  1 ]
+       [ 1   0  0  0 ]
+       [ 0   0  1  0 ]
+       [ 0   0  0  1 ]
+
+% H2_1 : Frame 2 relative to Frame 1
+% Rotation: 90° about Y → Ry(90)
+% Translation: [1, 0, 0]
+H2_1 = [ 0   0  1  1 ]
+       [ 0   1  0  0 ]
+       [-1   0  0  0 ]
+       [ 0   0  0  1 ]
+
+% H2_0 : Frame 2 relative to Frame 0
+H2_0 = H1_0 * H2_1</div>
+              <div class="code-block" style="margin-top:8px">% MATLAB Verification
+T01 = SE3(1,0,0) * SE3.Rz(90,'deg');
+T12 = SE3(1,0,0) * SE3.Ry(90,'deg');
+T02 = T01 * T12;</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        Tutorial 2 · BATU Robotics 2025/2026 · Developer: <a href="https://github.com/J0HNTHAN" target="_blank">J0HNTHAN</a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         T3 — TIME, MOTION & SIMULINK
+    ========================================================= -->
+    <div class="page" id="page-t3">
+      <div class="section-header">
+        <div class="section-tag">Tutorial 3</div>
+        <div class="section-title">Time and Motion &amp; Intro to Simulink</div>
+        <div class="section-desc">Navigation frames, IMU sensors, Simulink basics, double integration</div>
+      </div>
+
+      <div id="scorebar-t3" class="score-bar">
+        <span class="score-label">MCQ Score</span>
+        <div class="score-track"><div class="score-fill" id="fill-t3" style="width:0%"></div></div>
+        <span class="score-val" id="val-t3">0 / 10</span>
+        <button class="reset-btn" onclick="resetSection('t3')">Reset</button>
+      </div>
+
+      <div class="type-tabs">
+        <button class="type-tab active" onclick="switchTab(this,'t3','mcq')">MCQ (10)</button>
+        <button class="type-tab" onclick="switchTab(this,'t3','written')">Written Problem</button>
+      </div>
+
+      <div id="t3-mcq" class="questions-list"></div>
+
+      <div id="t3-written" class="hidden questions-list">
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">P1</div>
+            <div class="q-text">Basic Motion Modeling Using Double Integration in Simulink<br><br>
+Given: Robot moves with constant acceleration a(t) = 2 m/s², v(0) = 0, x(0) = 0, simulation time = 5 seconds.<br>
+Build the Simulink model and describe what the velocity and position plots look like.</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Simulink Model Structure</div>
+              <div class="answer-content">Blocks chain:
+[Constant: 2] → [Integrator: 1/s] → [Integrator: 1/s] → [Scope]
+                        ↓                      ↓
+                   (Velocity)              (Position)
+
+• Constant block = acceleration = 2 m/s²
+• 1st Integrator: a → v(t) = 2t
+• 2nd Integrator: v → x(t) = t²
+
+Results at t = 5s:
+• Velocity = 2 × 5 = 10 m/s (linear red line)
+• Position = 5² = 25 m (yellow parabolic curve)
+
+Scope shows: linear velocity + quadratic position — both starting from 0.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Tutorial 3 · BATU Robotics 2025/2026 · Developer: <a href="https://github.com/J0HNTHAN" target="_blank">J0HNTHAN</a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         T4 — FORWARD KINEMATICS
+    ========================================================= -->
+    <div class="page" id="page-t4">
+      <div class="section-header">
+        <div class="section-tag">Tutorial 4</div>
+        <div class="section-title">Forward Kinematics</div>
+        <div class="section-desc">DH Parameters, 2R Planar Robot, Homogeneous Transformation</div>
+      </div>
+
+      <div id="scorebar-t4" class="score-bar">
+        <span class="score-label">MCQ Score</span>
+        <div class="score-track"><div class="score-fill" id="fill-t4" style="width:0%"></div></div>
+        <span class="score-val" id="val-t4">0 / 13</span>
+        <button class="reset-btn" onclick="resetSection('t4')">Reset</button>
+      </div>
+
+      <div class="type-tabs">
+        <button class="type-tab active" onclick="switchTab(this,'t4','mcq')">MCQ (13)</button>
+        <button class="type-tab" onclick="switchTab(this,'t4','written')">Solved Examples</button>
+      </div>
+
+      <div id="t4-mcq" class="questions-list"></div>
+
+      <div id="t4-written" class="hidden questions-list">
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">Ex 1</div>
+            <div class="q-text">2-link planar robot (2R): L₁=4, L₂=3, θ₁=30°, θ₂=40°<br>Find the end-effector position P(x_ee, y_ee) using Forward Kinematics (geometric approach).</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Solution</div>
+              <div class="answer-content">Equations:
+  x_ee = L₁·cos(θ₁) + L₂·cos(θ₁+θ₂)
+  y_ee = L₁·sin(θ₁) + L₂·sin(θ₁+θ₂)
+
+x_ee = 4·cos(30°) + 3·cos(70°)
+     = 4(0.866)   + 3(0.342)
+     = 3.464 + 1.026 = 4.49
+
+y_ee = 4·sin(30°) + 3·sin(70°)
+     = 4(0.5)     + 3(0.939)
+     = 2 + 2.817  = 4.82
+
+∴ P(x_ee, y_ee) = (4.49, 4.82)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">Ex 2</div>
+            <div class="q-text">DH Parameters for a 2R Planar Robot (link lengths a₁, a₂, joint angles θ₁, θ₂).<br>
+1) Fill DH table &nbsp; 2) Find H₁ &nbsp; 3) Find H₂ &nbsp; 4) Find overall T₀²</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Solution</div>
+              <div class="answer-content">1) DH Parameter Table:
+  Link | θᵢ | dᵢ | αᵢ | aᵢ
+  -----+----+----+----+----
+    1  | θ₁ |  0 |  0 | a₁
+    2  | θ₂ |  0 |  0 | a₂
+
+2) H₁ = A₁:
+  [ c₁  -s₁  0  a₁c₁ ]
+  [ s₁   c₁  0  a₁s₁ ]
+  [  0    0   1    0  ]
+  [  0    0   0    1  ]
+
+3) H₂ = A₂:
+  [ c₂  -s₂  0  a₂c₂ ]
+  [ s₂   c₂  0  a₂s₂ ]
+  [  0    0   1    0  ]
+  [  0    0   0    1  ]
+
+4) T₀² = H₁ × H₂:
+  [ c₁₂  -s₁₂  0   a₁c₁ + a₂c₁₂ ]
+  [ s₁₂   c₁₂  0   a₁s₁ + a₂s₁₂ ]
+  [  0     0    1       0          ]
+  [  0     0    0       1          ]
+where c₁₂ = cos(θ₁+θ₂), s₁₂ = sin(θ₁+θ₂)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">Ex 3</div>
+            <div class="q-text">Simulink model for 2R Forward Kinematics (θ₁=30°, θ₂=40°, L₁=4, L₂=3). Describe the Simulink block structure.</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Simulink Structure</div>
+              <div class="answer-content">Inputs:
+  [30] → D2R → θ₁ (in radians)
+  [40] → D2R → θ₂ (in radians)
+
+X calculation:
+  θ₁ → cos → ×4 (Gain L1_x) → Sum_x → Display: 4.49
+  θ₁+θ₂ → cos → ×3 (Gain L2_x) ↗
+
+Y calculation:
+  θ₁ → sin → ×4 (Gain L1_y) → Sum_y → Display: 4.819
+  θ₁+θ₂ → sin → ×3 (Gain L2_y) ↗
+
+Result confirms: x_ee ≈ 4.49, y_ee ≈ 4.82</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        Tutorial 4 · BATU Robotics 2025/2026 · Developer: <a href="https://github.com/J0HNTHAN" target="_blank">J0HNTHAN</a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         T5 — INVERSE KINEMATICS
+    ========================================================= -->
+    <div class="page" id="page-t5">
+      <div class="section-header">
+        <div class="section-tag">Tutorial 5</div>
+        <div class="section-title">Inverse Kinematics</div>
+        <div class="section-desc">Geometric Approach, Law of Cosines, 1-Link and 2-Link IK</div>
+      </div>
+
+      <div id="scorebar-t5" class="score-bar">
+        <span class="score-label">MCQ Score</span>
+        <div class="score-track"><div class="score-fill" id="fill-t5" style="width:0%"></div></div>
+        <span class="score-val" id="val-t5">0 / 5</span>
+        <button class="reset-btn" onclick="resetSection('t5')">Reset</button>
+      </div>
+
+      <div class="type-tabs">
+        <button class="type-tab active" onclick="switchTab(this,'t5','mcq')">MCQ (5)</button>
+        <button class="type-tab" onclick="switchTab(this,'t5','written')">Examples &amp; Task</button>
+      </div>
+
+      <div id="t5-mcq" class="questions-list"></div>
+
+      <div id="t5-written" class="hidden questions-list">
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">Ex 1</div>
+            <div class="q-text">1-Link Robot: Link length S, end-effector at P(x,y). Find joint angle θ₁.</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Solution</div>
+              <div class="answer-content">tan θ₁ = y / x
+
+∴  θ₁ = tan⁻¹(y / x)
+
+Also: √(x² + y²) = S  (link length constraint)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">Ex 2</div>
+            <div class="q-text">2R Robot IK (Geometric Approach): links a₁, a₂, end-effector at P(x,y). Derive θ₁ and θ₂.</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Solution — Geometric Approach</div>
+              <div class="answer-content">Step for θ₂:
+  r = √(x² + y²)
+
+  cos(α) = (a₁² + a₂² - (x²+y²)) / (-2·a₁·a₂)
+  α = cos⁻¹(...)
+  θ₂ = 180 - α
+
+Step for θ₁:
+  β = tan⁻¹(y / x)
+  γ = tan⁻¹(a₂·sin(θ₂) / (a₁ + a₂·cos(θ₂)))
+  θ₁ = β - γ
+
+Final:
+  θ₁ = tan⁻¹(y/x) - tan⁻¹(a₂·sinθ₂ / (a₁ + a₂·cosθ₂))</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">Task</div>
+            <div class="q-text">2R Robot: a₁=4, a₂=3, P(x,y) = (5, 3). Find θ₁ and θ₂ using the Geometric Approach.</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Solution</div>
+              <div class="answer-content">Given: a₁=4, a₂=3, x=5, y=3
+
+Step 1 — Find θ₂:
+  x²+y² = 25+9 = 34
+  cos(α) = (16 + 9 - 34) / (-2·4·3)
+         = (25 - 34) / (-24)
+         = (-9) / (-24) = 0.375
+  α = cos⁻¹(0.375) ≈ 67.98°
+  θ₂ = 180 - 67.98 ≈ 112.02°
+
+Step 2 — Find θ₁:
+  β = tan⁻¹(3/5) = tan⁻¹(0.6) ≈ 30.96°
+  sin(112.02°) ≈ 0.927
+  cos(112.02°) ≈ -0.375
+  γ = tan⁻¹(3×0.927 / (4 + 3×(-0.375)))
+    = tan⁻¹(2.781 / 2.875)
+    = tan⁻¹(0.967) ≈ 44.07°
+  θ₁ = 30.96 - 44.07 ≈ -13.11°
+
+∴ θ₁ ≈ -13.11°,  θ₂ ≈ 112.02°</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        Tutorial 5 · BATU Robotics 2025/2026 · Developer: <a href="https://github.com/J0HNTHAN" target="_blank">J0HNTHAN</a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         T6A — DIFFERENTIAL KINEMATICS
+    ========================================================= -->
+    <div class="page" id="page-t6a">
+      <div class="section-header">
+        <div class="section-tag">Tutorial 6A</div>
+        <div class="section-title">Differential Kinematics</div>
+        <div class="section-desc">Jacobian Matrix, Singularity, 3R Planar Robot, Twist</div>
+      </div>
+
+      <div id="scorebar-t6a" class="score-bar">
+        <span class="score-label">MCQ Score</span>
+        <div class="score-track"><div class="score-fill" id="fill-t6a" style="width:0%"></div></div>
+        <span class="score-val" id="val-t6a">0 / 30</span>
+        <button class="reset-btn" onclick="resetSection('t6a')">Reset</button>
+      </div>
+
+      <div class="type-tabs">
+        <button class="type-tab active" onclick="switchTab(this,'t6a','mcq')">MCQ (30)</button>
+        <button class="type-tab" onclick="switchTab(this,'t6a','written')">3R Robot Problem</button>
+      </div>
+
+      <div id="t6a-mcq" class="questions-list"></div>
+
+      <div id="t6a-written" class="hidden questions-list">
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">P1</div>
+            <div class="q-text">Planar 3R Robot (RRR): link lengths a₁, a₂, a₃; joint variables q₁, q₂, q₃.<br>
+1) DH Table &nbsp; 2) Find A₁, A₂, A₃ &nbsp; 3) Overall T = A₁A₂A₃ &nbsp; 4) Jacobian J(q) &nbsp; 5) End-effector velocity</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Complete Solution</div>
+              <div class="answer-content">1) DH Table:
+  Link | θᵢ | dᵢ | αᵢ | aᵢ
+    1  | q₁ |  0 |  0 | a₁
+    2  | q₂ |  0 |  0 | a₂
+    3  | q₃ |  0 |  0 | a₃
+
+2) Each Aᵢ (planar, αᵢ=0, dᵢ=0):
+  Aᵢ = [ cᵢ  -sᵢ  0  aᵢcᵢ ]
+       [ sᵢ   cᵢ  0  aᵢsᵢ ]
+       [  0    0   1    0  ]
+       [  0    0   0    1  ]
+
+3) Overall T = A₁A₂A₃:
+  [ c₁₂₃  -s₁₂₃  0   a₁c₁ + a₂c₁₂ + a₃c₁₂₃ ]
+  [ s₁₂₃   c₁₂₃  0   a₁s₁ + a₂s₁₂ + a₃s₁₂₃ ]
+  [   0      0    1            0              ]
+  [   0      0    0            1              ]
+
+4) Jacobian J(q) [3×3]:
+  Row 1 (ẋ): [-a₁s₁-a₂s₁₂-a₃s₁₂₃  | -a₂s₁₂-a₃s₁₂₃ | -a₃s₁₂₃]
+  Row 2 (ẏ): [ a₁c₁+a₂c₁₂+a₃c₁₂₃  |  a₂c₁₂+a₃c₁₂₃ |  a₃c₁₂₃]
+  Row 3 (θ̇): [         1            |       1        |     1   ]
+
+5) End-effector velocity:
+  [ẋ]   = J(q) × [q̇₁]
+  [ẏ]             [q̇₂]
+  [θ̇]             [q̇₃]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Tutorial 6A · BATU Robotics 2025/2026 · Developer: <a href="https://github.com/J0HNTHAN" target="_blank">J0HNTHAN</a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         T6B — MOTION CONTROL
+    ========================================================= -->
+    <div class="page" id="page-t6b">
+      <div class="section-header">
+        <div class="section-tag">Tutorial 6B</div>
+        <div class="section-title">Motion Control</div>
+        <div class="section-desc">Mass-Spring-Damper, Transfer Functions, PID Control, Encoders, Actuators</div>
+      </div>
+
+      <div id="scorebar-t6b" class="score-bar">
+        <span class="score-label">MCQ Score</span>
+        <div class="score-track"><div class="score-fill" id="fill-t6b" style="width:0%"></div></div>
+        <span class="score-val" id="val-t6b">0 / 33</span>
+        <button class="reset-btn" onclick="resetSection('t6b')">Reset</button>
+      </div>
+
+      <div class="type-tabs">
+        <button class="type-tab active" onclick="switchTab(this,'t6b','mcq')">MCQ (33)</button>
+        <button class="type-tab" onclick="switchTab(this,'t6b','written')">Written Questions</button>
+      </div>
+
+      <div id="t6b-mcq" class="questions-list"></div>
+
+      <div id="t6b-written" class="hidden questions-list">
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">Q1</div>
+            <div class="q-text">Draw the block diagram of a robot joint control system showing all components (controller, motor drive, actuator, mechanical transmission, sensor). Explain each block and how feedback works.</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Answer</div>
+              <div class="code-block">desired     joint      voltage/   motor    position   mechanical   robot
+position → controller → PWM    → drive → actuator →    trans.  →  joint
+    ↑                                        |
+    |          actual position               |
+    ←←←←←←←← position sensor ←←←←←←←←←←←←←</div>
+              <div class="answer-content" style="margin-top:12px">Function of each block:
+• Controller (Joint Controller): Processes desired vs. actual position → generates control signal (PWM/voltage)
+• Motor Drive: Converts control signal to electrical power for motor
+• Actuator (Motor): Produces mechanical rotation/motion
+• Gearbox / Mechanical Transmission: Reduces speed, increases torque to suit the joint
+• Sensor (Encoder): Measures actual joint position / velocity
+
+Feedback mechanism:
+1. Sensor reads actual joint angle
+2. Controller computes error = desired - actual
+3. Controller minimizes error → accurate motion</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="written-card">
+          <div class="written-header">
+            <div class="q-num">Q2</div>
+            <div class="q-text">Draw the mass–spring–damper system. Write the governing equation and derive the transfer function G(s) step by step.</div>
+          </div>
+          <div class="written-body">
+            <button class="reveal-btn" onclick="revealAnswer(this)">Show model answer</button>
+            <div class="written-reveal">
+              <div class="answer-label">Answer</div>
+              <div class="answer-content">System components:
+  • Mass m (inertia)
+  • Spring stiffness K (restoring force: Fₛ = -Kx)
+  • Damper coefficient b (friction force: Ff = -bẋ)
+  • External force f(t) (input)
+
+Step 1 — Newton's 2nd Law:
+  ΣF = mẍ
+  f(t) - Kx - bẋ = mẍ
+  ∴ mẍ + bẋ + Kx = f(t)
+
+Step 2 — Laplace Transform (zero initial conditions):
+  ms²X(s) + bsX(s) + KX(s) = F(s)
+
+Step 3 — Factor X(s):
+  X(s)[ms² + bs + K] = F(s)
+
+Step 4 — Transfer Function:
+  G(s) = X(s)/F(s) = 1 / (ms² + bs + K)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        Tutorial 6B · BATU Robotics 2025/2026 · Developer: <a href="https://github.com/J0HNTHAN" target="_blank">J0HNTHAN</a>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         T8 — MOBILE ROBOTS
+    ========================================================= -->
+    <div class="page" id="page-t8">
+      <div class="section-header">
+        <div class="section-tag">Tutorial 8</div>
+        <div class="section-title">Modelling of Mobile Robots</div>
+        <div class="section-desc">Locomotion types, wheel types, holonomic/non-holonomic, abstract robot system</div>
+      </div>
+
+      <div id="scorebar-t8" class="score-bar">
+        <span class="score-label">MCQ Score</span>
+        <div class="score-track"><div class="score-fill" id="fill-t8" style="width:0%"></div></div>
+        <span class="score-val" id="val-t8">0 / 26</span>
+        <button class="reset-btn" onclick="resetSection('t8')">Reset</button>
+      </div>
+
+      <div class="questions-list" id="t8-mcq"></div>
+
+      <div class="footer">
+        Tutorial 8 · BATU Robotics 2025/2026 · Developer: <a href="https://github.com/J0HNTHAN" target="_blank">J0HNTHAN</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============================================================ -->
+<script>
+/* ===== THEME TOGGLE ===== */
+let currentTheme = localStorage.getItem('batu-robotics-theme') || 'light';
+
+function setTheme(t) {
+  currentTheme = t;
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+  localStorage.setItem('batu-robotics-theme', t);
+  document.getElementById('btn-day').classList.toggle('active', t === 'light');
+  document.getElementById('btn-night').classList.toggle('active', t === 'dark');
+}
+
+// Apply saved theme immediately on load
+setTheme(currentTheme);
+
+/* ===== PAGE NAV ===== */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const map = {
+    overview:'0', t1:'1', t2:'2', t3:'3', t4:'4',
+    t5:'5', t6a:'6', t6b:'7', t8:'8'
+  };
+  const navItems = document.querySelectorAll('.nav-item');
+  const idx = parseInt(map[id]);
+  if (navItems[idx]) navItems[idx].classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+/* ===== TABS ===== */
+function switchTab(el, lec, type) {
+  el.closest('.type-tabs').querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const mcqEl = document.getElementById(lec + '-mcq');
+  const writEl = document.getElementById(lec + '-written');
+  if (mcqEl)  mcqEl.classList.toggle('hidden', type !== 'mcq');
+  if (writEl) writEl.classList.toggle('hidden', type !== 'written');
+}
+
+/* ===== REVEAL ANSWER ===== */
+function revealAnswer(btn) {
+  const rev = btn.nextElementSibling;
+  const isOpen = rev.classList.toggle('show');
+  btn.textContent = isOpen ? 'Hide answer' : 'Show model answer';
+}
+
+/* ===== GLOBAL SCORE ===== */
+let globalCorrect = 0, globalTotal = 0;
+function updateGlobal(delta) {
+  globalCorrect += delta;
+  document.getElementById('global-score').textContent = globalCorrect;
+  document.getElementById('global-total').textContent = globalTotal;
+}
+
+/* ===== SECTION SCORES ===== */
+const sectionScores = {};
+const sectionTotals = {};
+
+function updateSectionBar(sec) {
+  const score = sectionScores[sec] || 0;
+  const total = sectionTotals[sec] || 0;
+  const fill  = document.getElementById('fill-' + sec);
+  const val   = document.getElementById('val-'  + sec);
+  if (fill) fill.style.width = total ? (score/total*100)+'%' : '0%';
+  if (val)  val.textContent  = score + ' / ' + total;
+}
+
+/* ===== MCQ ANSWER ===== */
+function answer(el, sec, qIdx, chosen, correct) {
+  const card = el.closest('.q-card');
+  if (card.classList.contains('done')) return;
+  card.classList.add('done');
+  card.querySelectorAll('.q-opt').forEach(o => o.classList.add('answered'));
+  const isOK = chosen === correct;
+  el.classList.add(isOK ? 'correct' : 'wrong');
+  if (!isOK) card.querySelectorAll('.q-opt')[correct].classList.add('show-correct');
+  const fb = document.getElementById('fb-' + sec + '-' + qIdx);
+  fb.classList.add('show', isOK ? 'fb-correct' : 'fb-wrong');
+  const letters = ['A','B','C','D'];
+  fb.textContent = isOK ? '✓ Correct!' : '✗ Incorrect. The correct answer is ' + letters[correct] + '.';
+  if (isOK) {
+    sectionScores[sec] = (sectionScores[sec] || 0) + 1;
+    updateGlobal(1);
+  }
+  updateSectionBar(sec);
+}
+
+/* ===== RESET SECTION ===== */
+function resetSection(sec) {
+  const delta = -(sectionScores[sec] || 0);
+  sectionScores[sec] = 0;
+  updateGlobal(delta);
+  updateSectionBar(sec);
+  const container = document.getElementById(sec + '-mcq');
+  if (!container) return;
+  container.querySelectorAll('.q-card').forEach(card => {
+    card.classList.remove('done');
+    card.querySelectorAll('.q-opt').forEach(o => {
+      o.classList.remove('answered','correct','wrong','show-correct');
+    });
+    const fb = card.querySelector('.q-feedback');
+    if (fb) { fb.classList.remove('show','fb-correct','fb-wrong'); fb.textContent=''; }
+  });
+}
+
+/* ===== RENDER MCQ LIST ===== */
+function renderMCQ(containerId, sec, questions) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  sectionTotals[sec] = questions.length;
+  globalTotal += questions.length;
+  document.getElementById('global-total').textContent = globalTotal;
+  questions.forEach((q, i) => {
+    const opts = q.options.map((o, j) =>
+      `<div class="q-opt" onclick="answer(this,'${sec}',${i},${j},${q.correct})">
+        <span class="opt-letter">${['A','B','C','D'][j]}</span>
+        <span class="opt-text">${o}</span>
+      </div>`
+    ).join('');
+    container.innerHTML += `
+      <div class="q-card">
+        <div class="q-header">
+          <div class="q-num">${i+1}</div>
+          <div class="q-text">${q.q}</div>
+        </div>
+        <div class="q-options">${opts}</div>
+        <div class="q-feedback" id="fb-${sec}-${i}"></div>
+      </div>`;
+  });
+}
+
+/* ===================================================
+   QUESTION DATA
+=================================================== */
+
+/* ---- T3: Time & Motion ---- */
+const t3q = [
+  {q:"In the context of robotics, how is the term 'pose' formally defined?",
+   options:["The sum of velocity and angular velocity","The coordinate mapping of the X and Y axes only","The relationship between force and mass","The combination of position and orientation"],correct:3},
+  {q:"What is the defining characteristic of an Inertial Navigation System (INS)?",
+   options:["It only measures the magnetic field","It functions by sending laser signals to external reflectors","It requires a constant connection to a satellite network","It estimates navigation state without relying on GPS or external signals"],correct:3},
+  {q:"In the North-East-Down (NED) navigation frame, which direction is represented by the Z-axis?",
+   options:["Toward the Magnetic North Pole","Toward the East","Away from the ground","Toward the ground"],correct:3},
+  {q:"Which coordinate frame convention is most commonly used in robotics software like ROS and GPS applications?",
+   options:["WGS (West-Gravity-South)","MEMS (Micro-Electro-Mechanical)","NED (North-East-Down)","ENU (East-North-Up)"],correct:3},
+  {q:"Which sensor in an IMU is specifically responsible for measuring the rate of change of orientation?",
+   options:["Gyroscope","Accelerometer","Magnetometer","Barometer"],correct:0},
+  {q:"Why do accelerometers always 'feel' gravity even when the robot is standing still?",
+   options:["Gravity is a form of constant acceleration that the sensor detects","The sensor uses magnetic fields to simulate gravitational pull","Accelerometers only measure rotation affected by Earth's spin","It is a software error that must be calibrated out"],correct:0},
+  {q:"What is the primary drawback of using an accelerometer to estimate a robot's position over a long period?",
+   options:["It cannot detect motion that is not aggressive","Errors explode because acceleration must be integrated twice","It is disturbed by nearby metal and motors","It can only estimate heading (yaw) and not position"],correct:1},
+  {q:"Which type of gyroscope is noted for being used specifically in smartphones and drones?",
+   options:["RLG (Ring Laser Gyroscope)","Mechanical spinning rotors","MEMS (Micro-Electro-Mechanical Systems)","FOG (Fiber-Optic Gyroscope)"],correct:2},
+  {q:"How does 'Sensor Fusion' improve the navigation of a robot?",
+   options:["By physical merging of the hardware into a single silicon chip","By combining the strengths of different sensors to reduce overall error","By relying solely on the most expensive sensor to ignore the others","By increasing the frequency of the measurements to bypass physics laws"],correct:1},
+  {q:"What is the cause of angular acceleration in a robot?",
+   options:["Magnetic flux density","Pose","Force (F=ma)","Torque"],correct:3}
+];
+
+/* ---- T4: Forward Kinematics ---- */
+const t4q = [
+  {q:"Forward kinematics answers which main question in robotics?",
+   options:["How fast the robot moves","Where the end effector is with respect to the base frame","How much power the robot consumes","How the robot detects obstacles"],correct:1},
+  {q:"A robot with more degrees of freedom (DoF) can:",
+   options:["Move slower","Use less energy","Reach more positions and orientations","Have fewer joints"],correct:2},
+  {q:"What is the main function of a joint in a robot?",
+   options:["Measure robot speed","Store robot data","Connect links and allow motion between them","Power the robot"],correct:2},
+  {q:"A reference frame in robotics is:",
+   options:["A battery used in the robot","A coordinate system used to measure pose","A type of robot joint","A programming language"],correct:1},
+  {q:"A robot is mainly built from:",
+   options:["Sensors and cameras","Motors and batteries","Rigid links connected by joints","Software and controllers"],correct:2},
+  {q:"The variable associated with a revolute joint (R) is:",
+   options:["Distance d","Angle θ","Velocity","Force"],correct:1},
+  {q:"A prismatic joint (P) allows:",
+   options:["Rotational motion","Circular motion","Translational (linear) motion","Oscillating motion"],correct:2},
+  {q:"A spherical joint has:",
+   options:["1 Degree of Freedom","2 Degrees of Freedom","3 Degrees of Freedom","6 Degrees of Freedom"],correct:2},
+  {q:"If the joint angles are given, which method is used to find the hand position?",
+   options:["Inverse Kinematics","Forward Kinematics","Dynamics","Control"],correct:1},
+  {q:"If the desired hand position is known, which method is used to find the required joint angles?",
+   options:["Forward Kinematics","Inverse Kinematics","Path Planning","Feedback Control"],correct:1},
+  {q:"Why are DH (Denavit–Hartenberg) parameters used in robotics?",
+   options:["To increase robot speed","To provide a standard method for modeling serial manipulators","To measure robot power","To control robot sensors"],correct:1},
+  {q:"In the DH method, each joint/link is described by:",
+   options:["2 parameters","3 parameters","4 parameters","6 parameters"],correct:2},
+  {q:"The main problem that DH parameters solve is:",
+   options:["Robots move too slowly","There are many different ways to assign frames and write transformations","Robots consume too much energy","Robots cannot move in 3D space"],correct:1}
+];
+
+/* ---- T5: Inverse Kinematics ---- */
+const t5q = [
+  {q:"Which of the following correctly describes a Serial Manipulator?",
+   options:["The robot has multiple arms moving at the same time","Motion starts from the end-effector to the base","Each joint affects everything after it in the chain","The robot is stiffer and faster"],correct:2},
+  {q:"What is the main advantage of a Parallel Manipulator?",
+   options:["Motion happens one joint after another","Each link works completely independently","Multiple arms share the load and motion","Only the current joint is affected"],correct:2},
+  {q:"A robot arm is given all joint angles and link lengths, and you are asked to compute the end-effector position. What type of problem is this?",
+   options:["Inverse Kinematics","Forward Kinematics","Path Planning","Dynamics"],correct:1},
+  {q:"What is the objective of Inverse Kinematics?",
+   options:["Calculate link lengths","Calculate joint angles from desired end-effector pose","Control robot speed","Measure forces"],correct:1},
+  {q:"Why is the numerical solution used in Inverse Kinematics?",
+   options:["It is always faster","It gives exact answers only","It is easier than forward kinematics","When analytical solution is difficult or not available"],correct:3}
+];
+
+/* ---- T6A: Differential Kinematics ---- */
+const t6aq = [
+  {q:"What does Kinematics study in robotics?",
+   options:["Relationship between forces and motion","Relationship between joint variables and robot pose","Relationship between velocity and acceleration","Relationship between torque and energy"],correct:1},
+  {q:"What does Differential Kinematics mainly deal with?",
+   options:["Position of the robot","Forces acting on joints","Relationship between joint velocities and end-effector velocity","Robot mass distribution"],correct:2},
+  {q:"What does Pose represent?",
+   options:["How fast the robot is moving","Where the robot is located and oriented","The torque of each joint","The acceleration of the robot"],correct:1},
+  {q:"What does Velocity describe in robotics?",
+   options:["The position of the robot","The configuration of joints","How the robot is moving","The shape of the robot"],correct:2},
+  {q:"Which statement is TRUE?",
+   options:["Kinematics studies motion with forces","Differential Kinematics studies position only","Pose tells how fast the robot moves","Velocity describes the change of pose over time"],correct:3},
+  {q:"What is the main function of Forward Kinematics?",
+   options:["Calculate joint velocities","Calculate acceleration of the robot","Calculate end-effector pose from joint values","Calculate forces on joints"],correct:2},
+  {q:"What does Inverse Kinematics compute?",
+   options:["Joint values from desired pose","End-effector velocity from joint velocity","Torque from position","Pose from velocity"],correct:0},
+  {q:"Why is Differential Kinematics related to Forward and Inverse Kinematics?",
+   options:["Because it uses the same relationship but with velocities instead of positions","Because it studies robot mass","Because it ignores joint variables","Because it works only for static systems"],correct:0},
+  {q:"Which mapping is CORRECT?",
+   options:["Forward Kinematics: Pose → Joint Values","Inverse Kinematics: Joint Values → Pose","Differential Kinematics: Pose → Force","Differential Kinematics: Joint Velocity → End-effector Velocity"],correct:3},
+  {q:"In a 2D robot, how many coordinates are needed to describe the end-effector position?",
+   options:["One","Two","Three","Four"],correct:1},
+  {q:"What is the main advantage of studying differential kinematics in 2D first?",
+   options:["It eliminates the need for equations","It makes the Jacobian easier to understand","It increases system complexity","It focuses only on forces"],correct:1},
+  {q:"What is the main goal of Forward Kinematics in a 2-link robot?",
+   options:["Find joint angles from position","Find velocity from acceleration","Find end-effector position from joint angles","Find torque from motion"],correct:2},
+  {q:"For a 2-link planar robot, which expression correctly represents the x-position of the end-effector?",
+   options:["x = a₁sin(q₁) + a₂sin(q₁+q₂)","x = a₁cos(q₁) + a₂cos(q₁+q₂)","x = a₁cos(q₂) + a₂cos(q₁)","x = a₁ + a₂"],correct:1},
+  {q:"Which statement is TRUE about the equations of a 2-link planar robot?",
+   options:["The second link depends only on q₂","The first link depends on q₁+q₂","The second link depends on q₁+q₂","Both links depend only on q₂"],correct:2},
+  {q:"How is the end-effector velocity obtained in a 2-link robot?",
+   options:["By integrating the position equations","By differentiating the position equations with respect to time","By multiplying joint angles","By ignoring joint velocities"],correct:1},
+  {q:"Why can the same joint velocities produce different end-effector velocities?",
+   options:["Because joint velocities are not important","Because the robot mass changes","Because the velocity depends only on time","Because the velocity depends on both configuration and joint velocities"],correct:3},
+  {q:"What does the Jacobian matrix J(q) represent in differential kinematics?",
+   options:["Relationship between position and force","Relationship between joint velocities and Cartesian velocity","Relationship between acceleration and torque","Relationship between time and position"],correct:1},
+  {q:"In the equation [ẋ; ẏ] = J(q)[q̇₁; q̇₂], what does J(q) depend on?",
+   options:["Time only","Joint velocities only","Robot configuration (joint angles)","End-effector position only"],correct:2},
+  {q:"What happens at a singularity in a robot?",
+   options:["The robot gains extra motion directions","The robot loses one motion direction","The robot stops time","The robot increases its speed automatically"],correct:1},
+  {q:"What is the main mathematical reason for singularity?",
+   options:["Jacobian becomes constant","Jacobian loses rank","Joint velocity becomes zero","Time derivative disappears"],correct:1},
+  {q:"For a 2-link planar robot, when does singularity occur?",
+   options:["When links are perpendicular","When links are aligned in a straight line","When joints stop moving","When velocity is zero"],correct:1},
+  {q:"What is TRUE about near-singularity?",
+   options:["Robot cannot move at all","Motion becomes impossible in all directions","Motion is possible but requires very large joint velocities","Jacobian becomes identity matrix"],correct:2},
+  {q:"Why does near-singularity cause control problems?",
+   options:["Because the robot becomes faster","Because small Cartesian motion requires very large joint velocities","Because link lengths change","Because the robot loses mass"],correct:1},
+  {q:"For a 3-link planar robot, how is the end-effector orientation θ expressed?",
+   options:["θ = q₁×q₂×q₃","θ = q₁+q₂+q₃","θ = q₁−q₂+q₃","θ = q₃"],correct:1},
+  {q:"What is the correct expression for the angular velocity of the end-effector?",
+   options:["θ̇ = q̇₁·q̇₂·q̇₃","θ̇ = q̇₁","θ̇ = q̇₁+q̇₂+q̇₃","θ̇ = q̇₃−q̇₂"],correct:2},
+  {q:"What is the size of the Jacobian matrix for a 3-link planar robot?",
+   options:["2×2","2×3","3×2","3×3"],correct:3},
+  {q:"What does each row of the Jacobian represent?",
+   options:["A joint contribution","A type of output velocity","A link length","A force component"],correct:1},
+  {q:"What does each column of the Jacobian represent?",
+   options:["Contribution of one joint to all output velocities","Only the angular velocity","Position of the robot","Time dependency"],correct:0},
+  {q:"What is a Twist in robotics?",
+   options:["Only linear velocity","Only angular velocity","Combination of linear and angular velocity","Position and force together"],correct:2},
+  {q:"In robotics, twist is also known as:",
+   options:["Acceleration vector","Force vector","Spatial velocity","Position vector"],correct:2}
+];
+
+/* ---- T6B: Motion Control ---- */
+const t6bq = [
+  {q:"Which components must work together for a robot to move correctly?",
+   options:["Controller, motor, sensor, and mechanical system","Camera, battery, frame, and wheels","Keyboard, screen, CPU, and memory","Gripper, base, cable, and power supply"],correct:0},
+  {q:"Which of the following is NOT listed as a benefit of motion control in robotics?",
+   options:["Accuracy","Repeatability","Color recognition","Safety"],correct:2},
+  {q:"What are the three main components of a Simple Dynamic System?",
+   options:["Motor, encoder, gearbox","Mass, spring, and damping/friction","Controller, sensor, and actuator","Voltage, current, and resistance"],correct:1},
+  {q:"What does the mass–spring–damper system help us understand?",
+   options:["How to design robot links","How motion changes with time, how forces affect motion, and how stability works","How to select a motor","How to program a trajectory"],correct:1},
+  {q:"What does the negative sign in the spring force equation Fs = −Kx indicate?",
+   options:["The force increases with velocity","The force acts in the same direction as displacement","The force acts in the opposite direction of displacement","The spring has no stiffness"],correct:2},
+  {q:"In the friction force equation Ff = −bẋ, what does 'b' represent?",
+   options:["Spring stiffness","Mass","Damping coefficient","Acceleration"],correct:2},
+  {q:"According to Newton's 2nd law, the equation mẍ + bẋ + Kx = 0 tells us that motion depends on:",
+   options:["Voltage, current, and resistance","Inertia, damping, and restoring force","Speed, torque, and angle","Mass, length, and gravity"],correct:1},
+  {q:"In robotics, what plays the role of the 'input force' in the forced system equation mẍ + bẋ + Kx = f?",
+   options:["The robot's frame weight","The encoder pulses","The motor torque","The spring stiffness"],correct:2},
+  {q:"What is the transfer function G(s) for the mass–spring–damper system?",
+   options:["ms² + bs + K","1 / (ms² + bs + K)","(ms² + bs) / K","K / (ms² + b)"],correct:1},
+  {q:"What does the transfer function tell us?",
+   options:["The weight of the robot","How the input affects the output (how the system responds)","The number of joints in a robot","The color of the motor"],correct:1},
+  {q:"How does a stable system behave?",
+   options:["It grows without limit over time","It settles with time and does not grow without limit","It oscillates forever","It remains at zero always"],correct:1},
+  {q:"Which value of the damping ratio ζ gives the fastest response without oscillation?",
+   options:["ζ = 0","0 < ζ < 1","ζ = 1","ζ > 1"],correct:2},
+  {q:"What technique is used to find the required joint angles when moving a robot end-effector from one pose to another?",
+   options:["Forward kinematics","Inverse kinematics","PID control","PWM modulation"],correct:1},
+  {q:"Which of the following is NOT listed as a main part of a robot joint control loop?",
+   options:["Controller","Motor driver","Battery charger","Sensor"],correct:2},
+  {q:"In the robot joint control loop, what provides feedback to the controller?",
+   options:["The gearbox","The motor driver","The sensor","The actuator"],correct:2},
+  {q:"What is the main purpose of a gearbox in a robot joint?",
+   options:["To increase speed and reduce torque","To reduce speed and increase torque","To convert electrical energy to heat","To measure joint position"],correct:1},
+  {q:"In a typical DC gear motor assembly, which component is positioned between the motor and the gearbox?",
+   options:["The sensor","The encoder","The controller","The driver board"],correct:1},
+  {q:"In the gearbox equation G = Nl / Nm, what does Nl represent?",
+   options:["Motor-side gear size","Gear efficiency","Load-side gear size","Number of teeth lost"],correct:2},
+  {q:"What type of motion can actuators produce in robotics?",
+   options:["Only rotary motion","Only linear motion","Both rotary and linear motion","Only vibrational motion"],correct:2},
+  {q:"Which type of actuator is the most common in robot joints?",
+   options:["Hydraulic actuator","Pneumatic actuator","Electric motor","Shape memory alloy"],correct:2},
+  {q:"In an electric motor, what does the current primarily create?",
+   options:["Speed","Torque","Voltage","Resistance"],correct:1},
+  {q:"Which part of the electric motor is responsible for switching the current direction so the motor keeps rotating?",
+   options:["Stator","Rotor","Commutator","Armature winding"],correct:2},
+  {q:"What does PWM stand for?",
+   options:["Power Wave Multiplier","Pulse Width Modulation","Programmable Waveform Mode","Phase Width Management"],correct:1},
+  {q:"What happens to the average voltage when the duty cycle is increased?",
+   options:["The average voltage decreases","The average voltage stays the same","The average voltage increases","The motor stops"],correct:2},
+  {q:"Controlling the motor current directly gives control over which physical quantity?",
+   options:["Position","Speed","Voltage","Acceleration (via torque)"],correct:3},
+  {q:"What effect does larger inertia have on a robot joint?",
+   options:["Easier and faster motion","Smaller acceleration (harder to move)","Higher torque output","Reduced friction"],correct:1},
+  {q:"Which of the following is a negative effect of friction in robot joints?",
+   options:["Increased speed","Better accuracy","Position error","Reduced energy consumption"],correct:2},
+  {q:"What sensor is commonly used in robot joints to measure motion?",
+   options:["Temperature sensor","Pressure sensor","Incremental encoder","Accelerometer"],correct:2},
+  {q:"How does an incremental encoder determine the direction of rotation?",
+   options:["By measuring voltage polarity","By using two signals A and B","By counting the number of rotations","By measuring temperature change"],correct:1},
+  {q:"What does the controller use to generate the motor command?",
+   options:["The motor temperature","The error between desired and actual angle","The battery voltage level","The weight of the robot arm"],correct:1},
+  {q:"What is the drawback of using a very large P (proportional) gain in a P-only controller?",
+   options:["It eliminates all error permanently","It makes the motion less smooth","It reduces the motor speed","It increases inertia"],correct:1},
+  {q:"In PID control, what is the role of the Integral (I) term?",
+   options:["It reacts to the current error","It reduces fast changes and overshoot","It fixes the remaining final (steady-state) error","It predicts future error"],correct:2},
+  {q:"In PID control, what is the role of the Derivative (D) term?",
+   options:["It eliminates steady-state error","It reduces fast changes and overshoot","It reacts to the current error","It measures position"],correct:1}
+];
+
+/* ---- T8: Mobile Robots ---- */
+const t8q = [
+  {q:"Why is a two-legged humanoid robot difficult to control?",
+   options:["It uses too many sensors","It needs continuous balance and accurate coordination between joints","It moves too fast","It cannot carry a payload"],correct:1},
+  {q:"What is a key characteristic of a humanoid robot's motion?",
+   options:["It only moves in one direction","It relies entirely on wheels","It can walk, step, balance, and sometimes jump or run","It uses fluid forces to move"],correct:2},
+  {q:"Why do four-legged robots have better stability than two-legged robots?",
+   options:["They are heavier","They have more contact points with the ground","They use larger wheels","They have a lower center of gravity sensor"],correct:1},
+  {q:"In how many dimensions do aerial robots operate?",
+   options:["One dimension","Two dimensions","Three dimensions","Four dimensions"],correct:2},
+  {q:"Which of the following is NOT listed as an application of aerial robots?",
+   options:["Mapping","Delivery","Underwater inspection","Surveillance"],correct:2},
+  {q:"What is the main advantage of a hybrid robot over a purely wheeled robot?",
+   options:["It is faster on flat ground","It can work in different environments by combining locomotion methods","It is cheaper to manufacture","It uses less energy"],correct:1},
+  {q:"What is a limitation of legs compared to wheels in robot locomotion?",
+   options:["Legs cannot carry a payload","Legs are slower and more mechanically complex","Legs require more sensors","Legs cannot function outdoors"],correct:1},
+  {q:"What is the correct order of steps in the abstract robot system cycle?",
+   options:["Act → Think → See","See → Think → Act","Think → Act → See","See → Act → Think"],correct:1},
+  {q:"Which component in the abstract robot scheme receives commands and physically moves the vehicle?",
+   options:["Sensors","Path Planning","Actuators","Mapping"],correct:2},
+  {q:"In the abstract robot system diagram, what does the 'Estimation' block receive as input?",
+   options:["Path commands","Raw data from sensors","Environment model","Mission objectives"],correct:1},
+  {q:"Which block in the robot system diagram provides 'Position' information to Path Planning?",
+   options:["Estimation","Control","Mapping","Actuators"],correct:2},
+  {q:"What does locomotion in robotics depend on?",
+   options:["Only the robot's software","The robot's mechanisms, actuators, and interaction forces with the environment","The type of sensors used","The battery size and weight"],correct:1},
+  {q:"Which type of motion in nature involves gravitational forces as resistance?",
+   options:["Swimming","Crawling","Running","Walking"],correct:3},
+  {q:"Why are wheels considered the most commonly used locomotion mechanism in mobile robots?",
+   options:["They are expensive but powerful","They are simple, efficient, and stable by design","They can move on any terrain","They have unlimited degrees of freedom"],correct:1},
+  {q:"Which advantage does a wheel have over legged locomotion systems?",
+   options:["Better performance on uneven terrain","Greater number of degrees of freedom","Fewer degrees of freedom, making it easier to model and control","Higher energy consumption"],correct:2},
+  {q:"Which of the following factors affects the stability of a robot's locomotion?",
+   options:["The robot's color","The number of contact points with the ground and the center of gravity","The type of processor used","The robot's communication protocol"],correct:1},
+  {q:"What are the three main issues engineers must consider when designing a robot locomotion system?",
+   options:["Speed, power, and cost","Stability, contact, and environment","Sensors, actuators, and software","Weight, size, and material"],correct:1},
+  {q:"Which wheel type is especially useful in omnidirectional motion systems due to its small rollers?",
+   options:["Standard wheel","Castor wheel","Swedish wheel","Ball/spherical wheel"],correct:2},
+  {q:"What is the defining feature of a castor wheel?",
+   options:["It can spin in any direction freely","It rotates only around its axle","It can rotate around the wheel axle and also around the castor axis to align passively with motion","It uses small embedded rollers"],correct:2},
+  {q:"Under what condition can a two-wheeled robot achieve minimum static stability?",
+   options:["When it moves at high speed","When the center of mass is properly placed","When it uses Swedish wheels","When it has a heavy chassis"],correct:1},
+  {q:"Why does a three-wheeled robot have better stability than a two-wheeled robot?",
+   options:["It is heavier","The center of gravity can remain inside the triangular support area formed by the wheels","It has a lower speed","It uses larger wheels"],correct:1},
+  {q:"What potential problem arises when using bigger wheels to overcome obstacles?",
+   options:["Loss of GPS signal","Reduced sensor accuracy","A torque problem, since larger wheels often need more torque to rotate effectively","Increased friction with the ground"],correct:2},
+  {q:"How many degrees of freedom does a mobile robot typically have when moving on a plane?",
+   options:["1","2","3","6"],correct:2},
+  {q:"What defines a holonomic robot system?",
+   options:["A robot that cannot move sideways","A robot that can move directly in every independent direction of its motion space","A robot that only moves forward and backward","A robot that relies on velocity constraints"],correct:1},
+  {q:"Which of the following is a real-world example of a non-holonomic system?",
+   options:["A shopping cart with swivel wheels","A standard car that cannot move directly sideways","A robot with omnidirectional Swedish wheels","A drone hovering in place"],correct:1},
+  {q:"What does the abstract robot diagram's 'Mission' block represent?",
+   options:["The robot's battery level","The high-level goal assigned to the robot system","The sensor calibration data","The actuator output signal"],correct:1}
+];
+
+/* ===== INIT ===== */
+renderMCQ('t3-mcq',  't3',  t3q);
+renderMCQ('t4-mcq',  't4',  t4q);
+renderMCQ('t5-mcq',  't5',  t5q);
+renderMCQ('t6a-mcq', 't6a', t6aq);
+renderMCQ('t6b-mcq', 't6b', t6bq);
+renderMCQ('t8-mcq',  't8',  t8q);
+
+/* Update initial totals on score bars */
+['t3','t4','t5','t6a','t6b'].forEach(s => updateSectionBar(s));
+updateSectionBar('t8');
+</script>
+
+<!-- Developer: J0HNTHAN — https://github.com/J0HNTHAN -->
+</body>
+</html>
